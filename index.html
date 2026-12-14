@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSort — Smart Waste & Recycling Guide</title>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --card: #ffffff;
+      --text: #1b281e;
+      --muted: #55665a;
+      --accent: #1f7a4c;
+      --accent-soft: #e3f3ea;
+      --border: #dce5de;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 2rem 1rem; }
+    .container { max-width: 720px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 1.5rem; }
+    h1 { font-size: 2rem; color: var(--accent); margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); font-size: 0.98rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+    .search-row { display: flex; gap: 0.6rem; margin-bottom: 1rem; }
+    input { flex: 1; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 10px; font-size: 1rem; }
+    button { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 0.75rem 1.2rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    button:hover { opacity: 0.92; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chip { background: var(--accent-soft); color: var(--accent); border: none; padding: 0.45rem 0.8rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .result-bin { display: inline-block; background: var(--accent-soft); color: var(--accent); font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 8px; margin-bottom: 0.75rem; }
+    .result h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+    .result p { margin-bottom: 0.65rem; line-height: 1.5; color: var(--text); }
+    .meta { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>EcoSort</h1>
+      <p class="subtitle">Instant recycling, preparation, and environmental impact guidance for everyday waste</p>
+    </header>
+
+    <div class="card">
+      <div class="search-row">
+        <input id="itemInput" type="text" placeholder="Type an item (e.g., plastic bottle, pizza box, battery, banana peel)..." />
+        <button id="sortBtn">Sort Item</button>
+      </div>
+      <div class="chips" id="quickChips"></div>
+    </div>
+
+    <div class="card result" id="resultBox">
+      <span class="result-bin" id="binBadge">Recycling Bin</span>
+      <h2 id="itemTitle">PET Plastic Bottle</h2>
+      <p id="prepText"><strong>How to prepare:</strong> Empty liquids, give a quick rinse, and keep the cap on if local rules allow.</p>
+      <p id="impactText"><strong>Why it matters:</strong> Recycling plastic bottles saves energy and keeps PET out of waterways and landfills.</p>
+    </div>
+
+    <div class="card meta">
+      <span>Items sorted this session: <strong id="counter">0</strong></span>
+      <span>Arbiter Hacks V1 • Rethinking Waste</span>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = {
+      "plastic bottle": {
+        bin: "Recycling Bin",
+        title: "Plastic Bottle",
+        prep: "Empty all liquid completely, rinse quickly, and place in clean recycling.",
+        impact: "Prevents single-use plastic pollution and reduces virgin petroleum demand."
+      },
+      "pizza box": {
+        bin: "Compost or Landfill (Clean top only for Recycling)",
+        title: "Greasy Pizza Box",
+        prep: "Tear off any clean, dry cardboard lid for recycling; compost or landfill grease-soaked sections.",
+        impact: "Grease contaminates paper …
